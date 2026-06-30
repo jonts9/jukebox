@@ -1,0 +1,36 @@
+{
+  "musica:teste123": {
+    "tipo": "arquivo",
+    "path": "/mnt/umbrel/musicas/lf.mp3"
+  },
+
+  "playlist:manu": {
+    "tipo": "pasta",
+    "path": "/mnt/umbrel/musicas/playlists/manu"
+  },
+
+  "playlist:levi": {
+    "tipo": "m3u",
+    "path": "/mnt/umbrel/musicas/playlists/levi.m3u"
+  },
+
+  "musica:exemplo_yt": {
+    "tipo": "youtube",
+    "path": "https://www.youtube.com/watch?v=XXXXXXXXXXX"
+  },
+
+  "comando:playpause": {
+    "tipo": "comando",
+    "acao": "playpause"
+  },
+
+  "comando:proxima": {
+    "tipo": "comando",
+    "acao": "proxima"
+  },
+
+  "comando:anterior": {
+    "tipo": "comando",
+    "acao": "anterior"
+  }
+}

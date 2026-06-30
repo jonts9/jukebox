@@ -1,0 +1,17 @@
+# Dados reais de configuração (cada instalação tem o seu)
+server/lookup.json
+
+# Gerado automaticamente, não precisa versionar
+server/sons/
+
+# Build do Arduino/Cardputer
+cardputer/build/
+*.bin
+
+# Python
+__pycache__/
+*.pyc
+
+# Editores
+.vscode/
+.idea/

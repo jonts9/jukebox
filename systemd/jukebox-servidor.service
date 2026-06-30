@@ -1,0 +1,17 @@
+[Unit]
+Description=Jukebox - Servidor (player de midia)
+After=network-online.target remote-fs.target
+Wants=network-online.target
+Requires=mnt-umbrel.mount
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/jukebox
+Environment="PATH=/home/pi/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+ExecStart=/usr/bin/python3 /home/pi/jukebox/servidor.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

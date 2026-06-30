@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Gerador de QR Codes - Jukebox</title>
+<style>
+  :root {
+    --bg: #1b1d23;
+    --card: #262932;
+    --texto: #e8e9ed;
+    --texto-fraco: #9499a8;
+    --azul: #5b8cff;
+    --borda: #383c47;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--texto);
+    font-family: -apple-system, system-ui, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  .painel-controles {
+    background: var(--card);
+    border-bottom: 1px solid var(--borda);
+    padding: 16px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    align-items: flex-end;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .campo { display: flex; flex-direction: column; gap: 4px; min-width: 110px; }
+  .campo label { font-size: 0.72rem; color: var(--texto-fraco); }
+  .campo input {
+    background: var(--bg);
+    border: 1px solid var(--borda);
+    color: var(--texto);
+    padding: 6px 8px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    width: 100%;
+  }
+  .campo-largo { min-width: 220px; }
+  button {
+    cursor: pointer;
+    border: none;
+    border-radius: 6px;
+    padding: 9px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: var(--azul);
+    color: white;
+    height: 34px;
+  }
+  .info-layout {
+    font-size: 0.75rem;
+    color: var(--texto-fraco);
+    align-self: center;
+    white-space: nowrap;
+  }
+
+  .area-folha-wrapper {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .folha {
+    background: white;
+    color: black;
+    width: 210mm;
+    height: 297mm;
+    padding: var(--margem-externa);
+    display: grid;
+    grid-template-columns: repeat(var(--pares-por-linha), var(--largura-par));
+    gap: var(--espaco-pares-v) var(--espaco-pares-h);
+    align-content: start;
+    justify-content: start;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.08);
+    overflow: hidden;
+  }
+
+  .par {
+    display: grid;
+    grid-template-columns: var(--tam-qr) var(--tam-qr);
+    column-gap: var(--espaco-par);
+    position: relative;
+    break-inside: avoid;
+  }
+  .par::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 0px dotted #aaa;
+    pointer-events: none;
+  }
+
+  .metade {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    break-inside: avoid;
+  }
+  .metade::after {
+    content: '';
+    position: absolute;
+    inset: 0 var(--espaco-borda);
+    border: 1px dotted #aaa;
+    pointer-events: none;
+  }
+
+  .margem-escrita {
+    width: 100%;
+    height: var(--margem-escrita);
+    border-bottom: 0px dotted #aaa;
+    margin-bottom: 2mm;
+  }
+
+  .qr-canvas-wrap {
+    width: var(--tam-qr);
+    height: var(--tam-qr);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .qr-canvas-wrap img, .qr-canvas-wrap canvas {
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .codigo-texto {
+    font-size: var(--tam-fonte);
+    margin-top: 0mm;
+    font-family: -apple-system, system-ui, sans-serif;
+    color: black;
+  }
+
+  @media print {
+    .painel-controles { display: none; }
+    .area-folha-wrapper { padding: 0; gap: 0; display: block; }
+    .folha {
+      box-shadow: none;
+      margin: 0;
+      break-after: page;
+    }
+    .folha:last-child { break-after: auto; }
+    @page { size: A4; margin: 0; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<div class="painel-controles">
+  <div class="campo">
+    <label>Prefixo</label>
+    <input id="ctrl-prefixo" value="jbx">
+  </div>
+  <div class="campo">
+    <label>Numero inicial</label>
+    <input id="ctrl-inicio" type="number" value="1" min="0">
+  </div>
+  <div class="campo">
+    <label>Numero final</label>
+    <input id="ctrl-fim" type="number" value="20" min="0">
+  </div>
+  <div class="campo">
+    <label>Digitos do ID</label>
+    <input id="ctrl-digitos" type="number" value="3" min="1" max="6">
+  </div>
+  <div class="campo">
+    <label>Tamanho do QR (mm)</label>
+    <input id="ctrl-tam-qr" type="number" value="40" min="10" max="100" step="1">
+  </div>
+  <div class="campo">
+    <label>Espaco no par / dobra (mm)</label>
+    <input id="ctrl-espaco-par" type="number" value="8" min="0" max="40" step="0.5">
+  </div>
+  <div class="campo">
+    <label>Margem de escrita (mm)</label>
+    <input id="ctrl-margem-escrita" type="number" value="12" min="0" max="40" step="1">
+  </div>
+  <div class="campo">
+    <label>Margem externa folha (mm)</label>
+    <input id="ctrl-margem-externa" type="number" value="10" min="0" max="30" step="0.5">
+  </div>
+  <div class="campo">
+    <label>Espaco entre pares V (mm)</label>
+    <input id="ctrl-espaco-pares-v" type="number" value="12" min="0" max="30" step="0.5">
+  </div>
+  <div class="campo">
+    <label>Espaco entre pares H (mm)</label>
+    <input id="ctrl-espaco-pares-h" type="number" value="12" min="0" max="30" step="0.5">
+  </div>
+  <div class="campo">
+    <label>Espaco entre qr e borda (mm)</label>
+    <input id="ctrl-espaco-borda" type="number" value="-4" min="-10" max="30" step="0.5">
+  </div>
+  <div class="campo">
+    <label>Pares por linha</label>
+    <input id="ctrl-pares-linha" type="number" value="2" min="1" max="10">
+  </div>
+  <div class="campo">
+    <label>Tamanho da fonte (mm)</label>
+    <input id="ctrl-tam-fonte" type="number" value="3" min="1.5" max="8" step="0.5">
+  </div>
+
+  <button onclick="window.print()">Imprimir / salvar PDF</button>
+
+  <div class="info-layout" id="info-layout"></div>
+  <button id="btn-auto-ajustar" onclick="autoAjustarParesPorLinha()" style="background: var(--borda); display: none;">Ajustar automaticamente</button>
+</div>
+
+<div class="area-folha-wrapper" id="wrapper"></div>
+
+<script src="qrcode-lib.js"></script>
+<script src="gerador_qrcodes.js"></script>
+
+
+</body>
+</html>

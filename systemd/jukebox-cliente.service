@@ -1,0 +1,15 @@
+[Unit]
+Description=Jukebox - Cliente (leitor de QR via camera)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi
+ExecStart=/usr/bin/python3 /home/pi/cliente.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
