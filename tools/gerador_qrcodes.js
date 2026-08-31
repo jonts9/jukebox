@@ -4,11 +4,12 @@ function lerControles() {
     inicio: parseInt(document.getElementById('ctrl-inicio').value) || 0,
     fim: parseInt(document.getElementById('ctrl-fim').value) || 0,
     digitos: parseInt(document.getElementById('ctrl-digitos').value) || 3,
-    tamQr: parseFloat(document.getElementById('ctrl-tam-qr').value) || 40,
+    tamQr: parseFloat(document.getElementById('ctrl-tam-qr').value) || 37,
     espacoPar: parseFloat(document.getElementById('ctrl-espaco-par').value) || 8,
     margemEscrita: parseFloat(document.getElementById('ctrl-margem-escrita').value) || 12,
-    margemExterna: parseFloat(document.getElementById('ctrl-margem-externa').value) || 10,
-    espacoParesV: parseFloat(document.getElementById('ctrl-espaco-pares-v').value),
+    margemExternaV: parseFloat(document.getElementById('ctrl-margem-externa-v').value) || 5,
+    margemExternaH: parseFloat(document.getElementById('ctrl-margem-externa-h').value) || 15,
+    espacoParesV: parseFloat(document.getElementById('ctrl-espaco-pares-v').value) || 2,
     espacoParesH: parseFloat(document.getElementById('ctrl-espaco-pares-h').value) || 12,
     espacoBorda: parseFloat(document.getElementById('ctrl-espaco-borda').value) || -4,
     paresPorLinha: parseInt(document.getElementById('ctrl-pares-linha').value) || 2,
@@ -78,7 +79,7 @@ function criarMetade(codigo, cfg) {
 function calcularLinhasPorPagina(cfg) {
   // margem-escrita + seu margin-bottom (2mm) + qr + texto (fonte * line-height ~1.4)
   const alturaLinhaMm = cfg.margemEscrita + 2 + cfg.tamQr + cfg.tamFonte * 1.4;
-  const alturaUtilMm = 297 - 2 * cfg.margemExterna;
+  const alturaUtilMm = 297 - 2 * cfg.margemExternaV;
   return Math.max(1, Math.floor((alturaUtilMm + cfg.espacoParesV) / (alturaLinhaMm + cfg.espacoParesV)));
 }
 
@@ -88,7 +89,8 @@ function renderizar() {
   document.documentElement.style.setProperty('--tam-qr', cfg.tamQr + 'mm');
   document.documentElement.style.setProperty('--espaco-par', cfg.espacoPar + 'mm');
   document.documentElement.style.setProperty('--margem-escrita', cfg.margemEscrita + 'mm');
-  document.documentElement.style.setProperty('--margem-externa', cfg.margemExterna + 'mm');
+  document.documentElement.style.setProperty('--margem-externa-v', cfg.margemExternaV + 'mm');
+  document.documentElement.style.setProperty('--margem-externa-h', cfg.margemExternaH + 'mm');
   document.documentElement.style.setProperty('--espaco-pares-v', cfg.espacoParesV + 'mm');
   document.documentElement.style.setProperty('--espaco-pares-h', cfg.espacoParesH + 'mm');
   document.documentElement.style.setProperty('--pares-por-linha', cfg.paresPorLinha);
@@ -124,7 +126,7 @@ function renderizar() {
   }
 
   const larguraPar = (cfg.tamQr * 2) + cfg.espacoPar;
-  const larguraUtil = 210 - (2 * cfg.margemExterna);
+  const larguraUtil = 210 - (2 * cfg.margemExternaH);
   const cabemNaLargura = Math.floor((larguraUtil + cfg.espacoParesH) / (larguraPar + cfg.espacoParesH));
   const totalPaginas = Math.ceil(pares.length / paresPorPagina) || 1;
 
@@ -148,7 +150,7 @@ function renderizar() {
 function autoAjustarParesPorLinha() {
   const cfg = lerControles();
   const larguraPar = (cfg.tamQr * 2) + cfg.espacoPar;
-  const larguraUtil = 210 - (2 * cfg.margemExterna);
+  const larguraUtil = 210 - (2 * cfg.margemExternaH);
   const cabem = Math.max(1, Math.floor((larguraUtil + cfg.espacoParesH) / (larguraPar + cfg.espacoParesH)));
   document.getElementById('ctrl-pares-linha').value = cabem;
   renderizar();

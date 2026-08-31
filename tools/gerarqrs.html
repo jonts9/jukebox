@@ -76,7 +76,10 @@
     color: black;
     width: 210mm;
     height: 297mm;
-    padding: var(--margem-externa);
+    padding-top: var(--margem-externa-v);
+    padding-bottom: var(--margem-externa-v);
+    padding-left: var(--margem-externa-h);
+    padding-right: var(--margem-externa-h);
     display: grid;
     grid-template-columns: repeat(var(--pares-por-linha), var(--largura-par));
     gap: var(--espaco-pares-v) var(--espaco-pares-h);
@@ -177,7 +180,7 @@
   </div>
   <div class="campo">
     <label>Tamanho do QR (mm)</label>
-    <input id="ctrl-tam-qr" type="number" value="40" min="10" max="100" step="1">
+    <input id="ctrl-tam-qr" type="number" value="37" min="10" max="100" step="1">
   </div>
   <div class="campo">
     <label>Espaco no par / dobra (mm)</label>
@@ -188,12 +191,16 @@
     <input id="ctrl-margem-escrita" type="number" value="12" min="0" max="40" step="1">
   </div>
   <div class="campo">
-    <label>Margem externa folha (mm)</label>
-    <input id="ctrl-margem-externa" type="number" value="10" min="0" max="30" step="0.5">
+    <label>Margem externa folha V (mm)</label>
+    <input id="ctrl-margem-externa-v" type="number" value="5" min="0" max="30" step="0.5">
+  </div>
+  <div class="campo">
+    <label>Margem externa folha H (mm)</label>
+    <input id="ctrl-margem-externa-h" type="number" value="15" min="0" max="30" step="0.5">
   </div>
   <div class="campo">
     <label>Espaco entre pares V (mm)</label>
-    <input id="ctrl-espaco-pares-v" type="number" value="12" min="0" max="30" step="0.5">
+    <input id="ctrl-espaco-pares-v" type="number" value="2" min="0" max="30" step="0.5">
   </div>
   <div class="campo">
     <label>Espaco entre pares H (mm)</label>
