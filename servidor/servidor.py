@@ -116,6 +116,7 @@ class Player:
             f"--input-ipc-server={self.socket_path}",
             "--idle=once",
             f"--volume={self.volume_desejado}",
+            "--audio-device=alsa/plughw:0,0",
         ]
 
         if tipo == "arquivo":
