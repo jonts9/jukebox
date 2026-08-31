@@ -32,7 +32,7 @@ import cv2
 
 # ---------- Configuracao ----------
 
-SERVIDOR_URL = "http://192.168.31.197:5000"  # IP do B+ -- AJUSTAR
+SERVIDOR_URL = "http://127.0.0.1:5000"  # IP do B+ -- AJUSTAR
 RESOLUCAO = (1296, 972)
 TIMEOUT_REQUISICAO = 3.0
 
